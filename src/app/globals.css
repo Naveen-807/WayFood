@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: 246 247 249;
+  --foreground: 21 27 38;
+  --surface: 255 255 255;
+  --muted: 98 109 128;
+  --line: 223 228 238;
+  --accent: 53 153 84;
+  --accent-soft: 228 245 233;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgb(190 235 201 / 0.42), transparent 30%),
+    radial-gradient(circle at top right, rgb(220 243 226 / 0.45), transparent 28%),
+    linear-gradient(180deg, rgb(var(--background)) 0%, rgb(238 242 246) 100%);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: transparent;
+  font-family: var(--font-body), sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgb(15 23 42 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(15 23 42 / 0.035) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.45), transparent 90%);
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.24);
+  color: rgb(var(--foreground));
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgb(var(--line));
+  background: rgb(255 255 255 / 0.95);
+  padding: 0.85rem 1rem;
+  color: rgb(var(--foreground));
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.field-input::placeholder {
+  color: rgb(var(--muted) / 0.6);
+}
+
+.field-input:focus {
+  border-color: rgb(var(--accent) / 0.6);
+  background: rgb(255 255 255);
+  transform: translateY(-1px);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
